@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b65">
+<title>AI Clinical Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fa;color:#193047}
+header{background:#123b65;color:white;padding:24px 18px}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0;color:#d8e8f8}
+main{max-width:700px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 10px #0000000c}
+h2{font-size:19px;color:#123b65;margin-top:0}
+label{display:block;font-weight:600;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+textarea{min-height:85px;resize:vertical}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#1769aa;color:white;font-size:16px;font-weight:bold;margin-top:18px}
+button:active{opacity:.8}
+.notice{background:#fff5df;padding:13px;border-radius:8px;color:#76500b;font-size:13px;line-height:1.5}
+#result{display:none;line-height:1.7}
+footer{text-align:center;color:#657789;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>AI Clinical Intelligence</h1>
+<p>Intelligent healthcare assessment platform</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Patient Assessment</h2>
+<p>Enter patient information to prepare a preliminary clinical summary.</p>
+
+<div class="notice">
+Development version: Use fictional information only.
+This tool does not diagnose diseases or replace a doctor.
+</div>
+
+<form id="assessment">
+<label>Patient name / test ID</label>
+<input id="name" placeholder="Example: TEST-001" required>
+
+<label>Age</label>
+<input id="age" type="number" min="0" max="120" required>
+
+<label>Sex</label>
+<select id="sex" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other / not specified</option>
+</select>
+
+<label>Main symptoms</label>
+<textarea id="symptoms" placeholder="Describe the symptoms..." required></textarea>
+
+<label>Duration of symptoms</label>
+<select id="duration">
+<option>Since today</option>
+<option>2–3 days</option>
+<option>4–7 days</option>
+<option>More than one week</option>
+<option>More than one month</option>
+</select>
+
+<label>Previous medical conditions</label>
+<textarea id="history" placeholder="Previous illnesses or conditions"></textarea>
+
+<label>Current medications</label>
+<textarea id="medications" placeholder="List current medications"></textarea>
+
+<label>Known allergies</label>
+<textarea id="allergies" placeholder="Medicines, food or other allergies"></textarea>
+
+<label>Recent travel history</label>
+<textarea id="travel" placeholder="Places visited recently"></textarea>
+
+<label>Contact or exposure history</label>
+<textarea id="contact" placeholder="Known exposure to infections, animals, etc."></textarea>
+
+<label>Recent investigations</label>
+<textarea id="tests" placeholder="Blood tests, imaging and other reports"></textarea>
+
+<label>Emergency warning signs</label>
+<select id="warning">
+<option value="unknown">Not assessed</option>
+<option value="none">None reported</option>
+<option value="yes">One or more warning signs present</option>
+</select>
+
+<button type="submit">Generate Patient Summary</button>
+</form>
+</div>
+
+<div class="card" id="result">
+<h2>Patient Assessment Summary</h2>
+<div id="output"></div>
+<button onclick="window.print()">Print / Save PDF</button>
+</div>
+</main>
+
+<footer>
+AI Clinical Intelligence | Development Prototype<br>
+Not intended for clinical diagnosis or treatment.
+</footer>
+
+<script>
+document.getElementById("assessment").addEventListener("submit",function(e){
+e.preventDefault();
+
+const fields=[
+["Patient ID","name"],["Age","age"],["Sex","sex"],
+["Symptoms","symptoms"],["Duration","duration"],
+["Medical history","history"],["Medications","medications"],
+["Allergies","allergies"],["Travel history","travel"],
+["Contact history","contact"],["Investigations","tests"]
+];
+
+let html="";
+fields.forEach(([label,id])=>{
+let value=document.getElementById(id).value.trim();
+html+="<p><b>"+label+":</b> "+escapeHTML(value||"Not provided")+"</p>";
+});
+
+const warning=document.getElementById("warning").value;
+if(warning==="yes"){
+html+='<div class="notice">Warning signs reported. Seek immediate assessment by a qualified medical professional or emergency service.</div>';
+}else if(warning==="unknown"){
+html+='<div class="notice">Emergency warning signs have not been assessed. This assessment is incomplete.</div>';
+}else{
+html+="<p>Patient reports no warning signs in the questionnaire. This does not rule out an emergency.</p>";
+}
+
+html+="<hr><p><b>Clinical status:</b> Preliminary information collection only. No diagnosis has been established.</p>";
+
+document.getElementById("output").innerHTML=html;
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+</script>
+</body>
+</html>
